@@ -7,7 +7,17 @@ class Kat < Formula
 
   depends_on "node"
 
+  # The CLI's only dependency. Pinned here because Homebrew's npm install skips
+  # registry versions newer than its minimum release age, and the CLI and SDK
+  # are released together. Keep the version equal to the CLI's.
+  resource "sdk" do
+    url "https://registry.npmjs.org/@katcloud/sdk/-/sdk-0.14.0.tgz"
+    sha256 "b230d859a7c4d162d4a17af8a1a467aca44cd05e0d74cad7f5502043f00b8fcf"
+  end
+
   def install
+    resource("sdk").stage(buildpath/"vendor/sdk")
+    inreplace "package.json", /"@katcloud\/sdk":\s*"[^"]+"/, '"@katcloud/sdk": "file:vendor/sdk"'
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
   end
