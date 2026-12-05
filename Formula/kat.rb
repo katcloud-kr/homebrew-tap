@@ -1,8 +1,8 @@
 class Kat < Formula
   desc "Command-line client for the KAT Cloud phone, SMS and AI call API"
   homepage "https://katcloud.kr/docs/api"
-  url "https://registry.npmjs.org/@katcloud/cli/-/cli-0.14.0.tgz"
-  sha256 "aea970aade50e02ee5062b174f357896193c7cc12bd9587b85ea0b0016ef325f"
+  url "https://registry.npmjs.org/@katcloud/cli/-/cli-0.15.0.tgz"
+  sha256 "39a1efd248b02f79c3405e4cc4911a3bdf6f5eb6fbcce884d6fe1700f509e481"
   license "MIT"
 
   depends_on "node"
@@ -11,8 +11,8 @@ class Kat < Formula
   # registry versions newer than its minimum release age, and the CLI and SDK
   # are released together. Keep the version equal to the CLI's.
   resource "sdk" do
-    url "https://registry.npmjs.org/@katcloud/sdk/-/sdk-0.14.0.tgz"
-    sha256 "b230d859a7c4d162d4a17af8a1a467aca44cd05e0d74cad7f5502043f00b8fcf"
+    url "https://registry.npmjs.org/@katcloud/sdk/-/sdk-0.15.0.tgz"
+    sha256 "9d41181b0fecb19c19357cc144458eedc8183fabaf0a5a718a6385450c908369"
   end
 
   def install
