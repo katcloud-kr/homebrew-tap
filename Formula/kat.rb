@@ -1,8 +1,8 @@
 class Kat < Formula
   desc "Command-line client for the KAT Cloud phone, SMS and AI call API"
   homepage "https://katcloud.kr/docs/api"
-  url "https://registry.npmjs.org/@katcloud/cli/-/cli-0.13.0.tgz"
-  sha256 "c38cb1fa2260f3583c12e2b58ee7988f1f7e89868cd061639f0fdb4f0654808f"
+  url "https://registry.npmjs.org/@katcloud/cli/-/cli-0.14.0.tgz"
+  sha256 "aea970aade50e02ee5062b174f357896193c7cc12bd9587b85ea0b0016ef325f"
   license "MIT"
 
   depends_on "node"
