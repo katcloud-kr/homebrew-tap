@@ -17,7 +17,7 @@ class Kat < Formula
 
   def install
     resource("sdk").stage(buildpath/"vendor/sdk")
-    inreplace "package.json", /"@katcloud\/sdk":\s*"[^"]+"/, '"@katcloud/sdk": "file:vendor/sdk"'
+    inreplace "package.json", /"@katcloud\/sdk":\s*"[^"]+"/, "\"@katcloud/sdk\": \"file:#{buildpath}/vendor/sdk\""
     # --install-links copies the local SDK in; a symlink would point into the deleted build directory
     system "npm", "install", *std_npm_args, "--install-links"
     bin.install_symlink libexec.glob("bin/*")
