@@ -14,10 +14,16 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: Homebrew/actions/setup-homebrew@master
       - uses: actions/checkout@v4
+      - name: Put Homebrew on PATH (preinstalled on both runners)
+        run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            echo /home/linuxbrew/.linuxbrew/sbin >> "$GITHUB_PATH"
+            echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          fi
       - name: Use this checkout as the tap
         run: |
+          brew --version
           TAP="$(brew --repository)/Library/Taps/katcloud-kr/homebrew-tap"
           mkdir -p "$(dirname "$TAP")"
           rm -rf "$TAP"
